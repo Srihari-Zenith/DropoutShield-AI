@@ -1,0 +1,60 @@
+{
+    "class_labels": [
+        "Dropout",
+        "Enrolled",
+        "Graduate"
+    ],
+    "matrices": {
+        "Baseline Random Forest": [
+            [
+                199,
+                53,
+                32
+            ],
+            [
+                26,
+                94,
+                39
+            ],
+            [
+                13,
+                57,
+                372
+            ]
+        ],
+        "Balanced Random Forest": [
+            [
+                200,
+                51,
+                33
+            ],
+            [
+                27,
+                94,
+                38
+            ],
+            [
+                13,
+                59,
+                370
+            ]
+        ],
+        "SMOTE Random Forest": [
+            [
+                202,
+                45,
+                37
+            ],
+            [
+                29,
+                87,
+                43
+            ],
+            [
+                11,
+                46,
+                385
+            ]
+        ]
+    }
+}

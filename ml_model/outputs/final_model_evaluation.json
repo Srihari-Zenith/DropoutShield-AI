@@ -1,0 +1,64 @@
+{
+    "selected_model": "SMOTE Random Forest",
+    "overall_metrics": {
+        "accuracy": 0.7615819209039548,
+        "precision": 0.7691845464780211,
+        "recall": 0.7615819209039548,
+        "f1_score": 0.7632330827798003
+    },
+    "class_wise_metrics": {
+        "Dropout": {
+            "precision": 0.8347107438016529,
+            "recall": 0.7112676056338029,
+            "f1-score": 0.7680608365019012,
+            "support": 284.0
+        },
+        "Enrolled": {
+            "precision": 0.4887640449438202,
+            "recall": 0.5471698113207547,
+            "f1-score": 0.516320474777448,
+            "support": 159.0
+        },
+        "Graduate": {
+            "precision": 0.8279569892473119,
+            "recall": 0.8710407239819005,
+            "f1-score": 0.8489525909592062,
+            "support": 442.0
+        },
+        "accuracy": 0.7615819209039548,
+        "macro avg": {
+            "precision": 0.717143925997595,
+            "recall": 0.7098260469788192,
+            "f1-score": 0.7111113007461851,
+            "support": 885.0
+        },
+        "weighted avg": {
+            "precision": 0.7691845464780211,
+            "recall": 0.7615819209039548,
+            "f1-score": 0.7632330827798003,
+            "support": 885.0
+        }
+    },
+    "confusion_matrix": [
+        [
+            202,
+            45,
+            37
+        ],
+        [
+            29,
+            87,
+            43
+        ],
+        [
+            11,
+            46,
+            385
+        ]
+    ],
+    "class_labels": [
+        "Dropout",
+        "Enrolled",
+        "Graduate"
+    ]
+}

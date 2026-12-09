@@ -1,0 +1,20 @@
+{
+    "Baseline Random Forest": {
+        "accuracy": 0.751412429378531,
+        "precision": 0.7704939679510324,
+        "recall": 0.751412429378531,
+        "f1_score": 0.7575854993473431
+    },
+    "Balanced Random Forest": {
+        "accuracy": 0.7502824858757062,
+        "precision": 0.7692320619396534,
+        "recall": 0.7502824858757062,
+        "f1_score": 0.7565650018252572
+    },
+    "SMOTE Random Forest": {
+        "accuracy": 0.7615819209039548,
+        "precision": 0.7691845464780211,
+        "recall": 0.7615819209039548,
+        "f1_score": 0.7632330827798003
+    }
+}

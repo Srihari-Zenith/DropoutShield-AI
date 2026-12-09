@@ -1,37 +1,104 @@
-:::writing{variant="document" id="62841"}
-# DropoutShield AI 🎓
+# 🎓 DropoutShield AI
 
 ### AI-Powered Student Dropout Prediction and Academic Success Analytics
 
-DropoutShield AI is a machine learning-based web application designed to analyze student academic and socio-economic data and classify student outcomes into three categories: **Dropout, Enrolled, and Graduate**.
+**Transforming Educational Data into Meaningful Academic Insights.**
 
-The platform combines machine learning predictions, interactive analytics, and data visualizations to support data-driven understanding of student academic outcomes.
+DropoutShield AI is a full-stack machine learning application designed to analyze student academic and socio-economic data and classify student outcomes into three categories: **Dropout, Enrolled, and Graduate**.
 
-## 🚀 Key Features
+The application integrates machine learning, a FastAPI backend, and a React-based frontend to provide student outcome predictions, interactive analytics, and model performance insights.
 
-- **Student Outcome Prediction:** Predicts student status using a trained machine learning model.
-- **Three-Class Classification:** Dropout, Enrolled, and Graduate.
+---
+
+## 1. Key Features
+
+- **Student Outcome Prediction:** Predicts student academic outcomes using a trained machine learning model.
+- **Three-Class Classification:** Identifies Dropout, Enrolled, and Graduate categories.
 - **Interactive Dashboard:** Displays student outcome distribution and model performance.
-- **Advanced Analytics:** Presents feature importance, permutation importance, and confusion matrices.
-- **Model Comparison:** Compares Logistic Regression, Random Forest, and XGBoost.
-- **SMOTE-Based Model Improvement:** Evaluates class balancing techniques to improve classification performance.
-- **Sample Predictions:** Includes sample inputs for testing all three outcome classes.
+- **Advanced Analytics:** Provides feature importance, permutation importance, and confusion matrix visualizations.
+- **Model Comparison:** Evaluates Logistic Regression, Random Forest, and XGBoost.
+- **Model Improvement:** Implements Balanced Random Forest and SMOTE-based classification.
+- **Sample Predictions:** Includes sample student records for testing all three outcome categories.
 
-## 🛠️ Technology Stack
+## 2. Technology Stack
 
 | Component | Technologies |
 |---|---|
 | Frontend | React.js, Vite, CSS |
 | Backend | Python, FastAPI |
 | Machine Learning | Scikit-learn, XGBoost |
-| Data Processing | NumPy, CSV |
-| Model Storage | Joblib |
+| Data Processing | NumPy, Python CSV |
 | Data Visualization | Matplotlib |
-| API Testing | FastAPI Swagger UI |
+| Model Serialization | Joblib |
+| API Documentation | FastAPI Swagger UI |
+| Version Control | Git, GitHub |
 
-## 🧠 Machine Learning Models
+## 3. System Architecture
 
-The project evaluates the following classification algorithms:
+The application follows a modular full-stack architecture.
+
+```text
+                USER
+                  |
+                  v
+          REACT FRONTEND
+                  |
+                  v
+           FASTAPI BACKEND
+                  |
+          +-------+-------+
+          |               |
+          v               v
+     MODEL LOADER      ANALYTICS
+          |
+          v
+     PREPROCESSING
+          |
+          v
+    TRAINED ML MODEL
+          |
+          v
+   STUDENT PREDICTION
+          |
+          v
+    DASHBOARD RESULT
+```
+
+### Architecture Components
+
+| Component | Responsibility |
+|---|---|
+| Frontend | User interface, prediction forms, and dashboard |
+| Backend | API handling and prediction processing |
+| Model Loader | Loads trained model and preprocessing artifacts |
+| ML Model | Performs student outcome classification |
+| Analytics | Provides model evaluation and visualizations |
+
+## 4. Dataset Information
+
+**Dataset:** Predict Students' Dropout and Academic Success
+
+- Total Records: 4,424
+- Input Features: 36
+- Target Variable: Student Academic Outcome
+- Classification Type: Multiclass Classification
+
+### Student Outcome Distribution
+
+| Outcome | Records |
+|---|---:|
+| Dropout | 1,421 |
+| Enrolled | 794 |
+| Graduate | 2,209 |
+| **Total** | **4,424** |
+
+The dataset contains academic, demographic, and socio-economic information.
+
+## 5. Machine Learning Approach
+
+The project evaluates multiple classification algorithms.
+
+### Models Implemented
 
 1. Logistic Regression
 2. Random Forest
@@ -39,28 +106,45 @@ The project evaluates the following classification algorithms:
 4. Balanced Random Forest
 5. SMOTE Random Forest
 
-**Selected Model:** SMOTE Random Forest
+### Data Preprocessing
 
-### Model Performance
+- Dataset loading and validation
+- Missing-value handling using median imputation
+- Target label encoding
+- Stratified train-test splitting
+- Feature standardization
+- SMOTE-based class balancing on training data
 
-| Metric | Result |
+### Model Selection
+
+The final model was selected based on weighted F1-score.
+
+**Selected Model: SMOTE Random Forest**
+
+## 6. Model Performance
+
+### Final Evaluation Metrics
+
+| Metric | Score |
 |---|---:|
 | Accuracy | 76.16% |
 | Weighted Precision | 76.92% |
 | Weighted Recall | 76.16% |
 | Weighted F1-Score | 76.32% |
 
-### Class-wise F1-Score
+### Class-wise Performance
 
-| Class | F1-Score |
-|---|---:|
-| Dropout | 77% |
-| Enrolled | 52% |
-| Graduate | 85% |
+| Class | Precision | Recall | F1-Score |
+|---|---:|---:|---:|
+| Dropout | 83% | 71% | 77% |
+| Enrolled | 49% | 55% | 52% |
+| Graduate | 83% | 87% | 85% |
 
-*Note: Model performance is based on the held-out test dataset. Predictions are model estimates and should not be treated as guaranteed future student outcomes.*
+The selected model achieves a weighted F1-score of 76.32%. The Enrolled category has comparatively lower classification performance and remains an area for improvement.
 
-## 📂 Project Structure
+*All evaluation metrics are based on the held-out test dataset.*
+
+## 7. Project Structure
 
 ```text
 DropoutShield-AI/
@@ -73,6 +157,12 @@ DropoutShield-AI/
 ├── frontend/
 │   ├── public/
 │   ├── src/
+│   │   ├── App.jsx
+│   │   ├── Prediction.jsx
+│   │   ├── Analytics.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
 │   ├── package.json
 │   └── vite.config.js
 │
@@ -96,7 +186,7 @@ DropoutShield-AI/
 └── README.md
 ```
 
-## ⚙️ Installation and Setup
+## 8. Installation and Setup
 
 ### Prerequisites
 
@@ -104,14 +194,16 @@ DropoutShield-AI/
 - Node.js and npm
 - Git
 
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Srihari-Zenith/-DropoutShield-AI.git
 cd DropoutShield-AI
 ```
 
-### 2. Backend Setup
+### Step 2: Backend Setup
+
+Navigate to the backend directory:
 
 ```powershell
 cd backend
@@ -120,23 +212,23 @@ python -m venv venv
 pip install -r requirements.txt
 ```
 
-Start the backend:
+Start the backend server:
 
 ```powershell
 python -m uvicorn main:app --reload --port 8000
 ```
 
-Backend API:
+Backend URL:
 
 `http://127.0.0.1:8000`
 
-Swagger API Documentation:
+API Documentation:
 
 `http://127.0.0.1:8000/docs`
 
-### 3. Frontend Setup
+### Step 3: Frontend Setup
 
-Open a second terminal:
+Open another terminal from the project root:
 
 ```powershell
 cd frontend
@@ -144,24 +236,28 @@ npm install
 npm run dev
 ```
 
-Open the application:
+Frontend URL:
 
 `http://localhost:5173`
 
-## 🔗 API Endpoints
+Both backend and frontend servers must be running to use the locally hosted application.
+
+## 9. API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | Backend welcome |
-| GET | `/api/health` | Health check |
+| GET | `/` | Backend welcome endpoint |
+| GET | `/api/health` | Backend health check |
 | POST | `/api/predict` | Student outcome prediction |
 | GET | `/api/analytics` | General analytics |
 | GET | `/api/analytics/details` | Advanced analytics |
-| GET | `/api/analytics/images/{image_name}` | Analytics images |
+| GET | `/api/analytics/images/{image_name}` | Analytics visualizations |
 
-## 📊 Analytics and Visualization
+Interactive API testing is available through FastAPI Swagger UI.
 
-The application includes:
+## 10. Analytics and Visualization
+
+The application provides the following analytical components:
 
 - Student outcome distribution
 - Model performance comparison
@@ -171,23 +267,43 @@ The application includes:
 - Classification reports
 - Model improvement comparison
 
-## 📁 Dataset
+## 11. Testing and Validation
 
-This project uses the **Predict Students' Dropout and Academic Success** dataset from the UCI Machine Learning Repository.
+Sample prediction scenarios were tested through the frontend.
 
-The dataset contains 4,424 student records and 36 input features, with three target classes.
+| Test Scenario | Expected Outcome |
+|---|---|
+| Dropout Sample | Dropout |
+| Enrolled Sample | Enrolled |
+| Graduate Sample | Graduate |
 
-## ⚠️ Disclaimer
+All three sample prediction scenarios were successfully tested.
 
-DropoutShield AI is an educational and analytical project. Its predictions are based on historical dataset patterns and should not be used as the sole basis for decisions concerning individual students.
+Backend API integration and analytics visualizations were also verified.
 
-## 👨‍💻 Project Status
+## 12. Limitations
 
-Machine learning development, backend API integration, frontend development, analytics integration, and sample prediction testing have been completed.
+- Predictions are based on patterns learned from historical student data.
+- Classification performance varies across outcome categories.
+- The Enrolled category has comparatively lower predictive performance.
+- Model confidence scores are estimates, not guarantees of future outcomes.
+- Predictions should not be used as the sole basis for decisions concerning individual students.
 
-Live deployment is planned.
+## 13. Future Enhancements
+
+- Improve classification performance for the Enrolled category.
+- Explore advanced machine learning and deep learning algorithms.
+- Introduce detailed student risk analysis.
+- Enhance dashboard analytics and visualization.
+- Deploy the application on a public cloud platform.
+
+
+## 14. Disclaimer
+
+DropoutShield AI is an educational and analytical project developed to explore machine learning applications in student academic outcome analysis.
+
+Predictions are based on historical data patterns and should be interpreted responsibly. They do not guarantee future student outcomes.
 
 ---
 
-**DropoutShield AI – Using Machine Learning to Understand Student Academic Outcomes.**
-:::
+**DropoutShield AI – Transforming Educational Data into Actionable Insights.**

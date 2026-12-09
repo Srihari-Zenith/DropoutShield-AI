@@ -14,7 +14,7 @@ import {
 
 import "./App.css";
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://dropoutshield-ai-api.onrender.com";
 
 function Analytics() {
   const [analytics, setAnalytics] = useState(null);

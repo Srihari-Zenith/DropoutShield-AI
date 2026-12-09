@@ -6,7 +6,7 @@ import {
   FileDown
 } from "lucide-react";
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://dropoutshield-ai-api.onrender.com";
 
 const SAMPLE_FILES = {
   Dropout: "/outputs/test_dropout.json",

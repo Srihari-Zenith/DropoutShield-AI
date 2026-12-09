@@ -1306,3 +1306,345 @@ footer {
     z-index: 1400 !important;
   }
 }
+
+/* =========================================
+   DROPOUTSHIELD AI - FINAL MOBILE FIX
+========================================= */
+
+@media (max-width: 768px) {
+
+  .app-container {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Mobile sidebar */
+  .sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+
+    width: 270px !important;
+    max-width: 85vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+
+    padding: 25px 18px !important;
+    background: #0c1424 !important;
+    border-right: 1px solid #26364f !important;
+
+    z-index: 1300 !important;
+    visibility: visible !important;
+
+    transform: translateX(-110%) !important;
+    transition: transform 0.3s ease-in-out !important;
+
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Open sidebar state */
+  .sidebar.sidebar-open {
+    display: flex !important;
+    transform: translateX(0) !important;
+  }
+
+  /* Mobile menu button */
+  .mobile-menu {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    padding: 8px;
+
+    color: #ffffff !important;
+    background: #111c2e !important;
+    border: 1px solid #26364f !important;
+    border-radius: 9px;
+
+    cursor: pointer;
+    z-index: 1400 !important;
+  }
+
+  .mobile-menu svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Dark background behind sidebar */
+  .mobile-overlay {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65) !important;
+
+    border: none;
+    z-index: 1200 !important;
+  }
+
+  .main-content {
+    width: 100%;
+    min-width: 0;
+    padding: 0 16px;
+  }
+
+  .topbar {
+    position: relative;
+    z-index: 1100;
+    gap: 10px;
+  }
+
+  .search-box {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .top-actions {
+    flex-shrink: 0;
+    z-index: 1100;
+  }
+}
+
+/* Desktop sidebar visibility */
+@media (min-width: 769px) {
+  .sidebar {
+    display: flex !important;
+    position: relative;
+    transform: none !important;
+  }
+
+  .mobile-menu,
+  .mobile-overlay {
+    display: none !important;
+  }
+}
+
+/* =========================================
+   DROPOUTSHIELD AI - MOBILE BOTTOM NAVIGATION
+   Desktop design remains unchanged
+========================================= */
+
+/* Hidden by default - desktop */
+.mobile-bottom-nav {
+  display: none;
+}
+
+/* Prediction page wrapper */
+.prediction-screen {
+  min-height: 100vh;
+  background: #080d19;
+}
+
+/* Prediction back button */
+.prediction-back-button {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #2563eb;
+  background: #172d4c;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* Mobile-only styles */
+@media (max-width: 700px) {
+
+  /* Remove old mobile sidebar and hamburger */
+  .sidebar,
+  .mobile-menu,
+  .mobile-overlay {
+    display: none !important;
+  }
+
+  .app-container {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding-bottom: 82px;
+  }
+
+  .main-content {
+    width: 100%;
+    min-width: 0;
+    padding: 0 16px 20px;
+  }
+
+  /* Mobile bottom navigation bar */
+  .mobile-bottom-nav {
+    position: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 4px;
+
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+
+    height: 66px;
+    padding: 7px 5px;
+
+    background: rgba(15, 25, 43, 0.97);
+    border: 1px solid #26364f;
+    border-radius: 16px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(14px);
+
+    z-index: 2000;
+  }
+
+  .mobile-nav-item {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+
+    color: #8493aa;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+  }
+
+  .mobile-nav-item span {
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .mobile-nav-item.active {
+    color: #60a5fa;
+    background: #172d4c;
+  }
+
+  .mobile-nav-item:active {
+    transform: scale(0.94);
+  }
+
+  /* Mobile topbar */
+  .topbar {
+    height: 72px;
+    gap: 10px;
+  }
+
+  .search-box {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .top-actions {
+    flex-shrink: 0;
+  }
+
+  /* Notifications on mobile */
+  .notification-panel {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 91px !important;
+    right: 12px !important;
+    left: 12px !important;
+
+    width: auto !important;
+    max-width: none !important;
+
+    z-index: 2100 !important;
+  }
+
+  /* Dashboard spacing */
+  .welcome-section {
+    margin-top: 28px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    padding-bottom: 18px;
+  }
+
+  /* Prediction page mobile spacing */
+  .prediction-screen {
+    padding-bottom: 95px;
+    overflow-x: hidden;
+  }
+
+  .prediction-screen .prediction-page {
+    padding: 75px 16px 25px;
+  }
+
+  .prediction-back-button {
+    top: 12px;
+    left: 12px;
+    padding: 9px 11px;
+    font-size: 11px;
+  }
+
+  /* Analytics mobile spacing */
+  .analytics-page {
+    padding-top: 22px;
+  }
+}
+
+/* Small mobile screens */
+@media (max-width: 400px) {
+  .mobile-bottom-nav {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    height: 62px;
+  }
+
+  .mobile-nav-item span {
+    font-size: 9px;
+  }
+
+  .main-content {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+/* Desktop: keep original sidebar and hide bottom navigation */
+@media (min-width: 701px) {
+  .mobile-bottom-nav {
+    display: none !important;
+  }
+
+  .sidebar {
+    display: flex;
+  }
+}

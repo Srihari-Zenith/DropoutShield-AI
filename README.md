@@ -304,6 +304,14 @@ DropoutShield AI is an educational and analytical project developed to explore m
 
 Predictions are based on historical data patterns and should be interpreted responsibly. They do not guarantee future student outcomes.
 
+## 🌐 Live Deployment
+
+- **Frontend:** [DropoutShield AI](https://dropout-shield-ai.vercel.app)
+- **Backend API:** https://dropoutshield-ai-api.onrender.com
+- **API Health Check:** https://dropoutshield-ai-api.onrender.com/api/health
+
+The frontend is hosted on Vercel and the backend API is hosted on Render.
+
 ---
 
 **DropoutShield AI – Transforming Educational Data into Actionable Insights.**
